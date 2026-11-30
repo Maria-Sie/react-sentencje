@@ -1,5 +1,5 @@
 import { useState } from 'react'; 
-function Sentencja({ tekst, autor }) {
+function Sentencja({ tekst, autor, onUsun }) {
 const [ulubiona, setUlubiona] = useState(false); 
 function przelacz() { 
 setUlubiona(!ulubiona); 
@@ -10,7 +10,8 @@ setUlubiona(!ulubiona);
       {autor && <p className="autor">— {autor}</p>}
       <button onClick={przelacz}> 
         {ulubiona ? '★ ulubiona' : '☆ dodaj do ulubionych'}
-      </button>  
+      </button>
+      <button onClick={onUsun}>Usuń</button>  
     </article> 
   ); 
 } 
