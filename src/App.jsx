@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'; 
+import { Link, Route, Routes } from 'react-router'; 
 import ListaSentencji from './ListaSentencji.jsx'; 
 import Formularz from './Formularz.jsx';
 import SentencjaChwili from './SentencjaChwili.jsx'; 
@@ -32,11 +33,20 @@ setLista(lista.filter((s) => s.id !== id));
 return ( 
 <main> 
 <h1>Sentencje</h1>
-<SentencjaChwili lista={lista} /> 
-<Formularz onDodaj={dodaj} /> 
+<nav> 
+    <Link to="/">Sentencje</Link> 
+    <Link to="/dodaj">Dodaj</Link>
+    <Link to="/chwila">Sentencja chwili</Link> 
+</nav> 
 {status === 'wczytywanie' && <p>Wczytywanie…</p>} 
 {status === 'blad' && <p className="blad">Nie udało się wczytać sentencji.</p>} 
-{status === 'gotowe' && <ListaSentencji lista={lista} onUsun={usun} />} 
+{status === 'gotowe' && ( 
+        <Routes> 
+          <Route path="/" element={<ListaSentencji lista={lista} onUsun={usun} />} /> 
+          <Route path="/dodaj" element={<Formularz onDodaj={dodaj} />} /> 
+          <Route path="/chwila" element={<SentencjaChwili lista={lista} />} /> 
+        </Routes> 
+      )}  
 </main> 
 ); 
 } 
