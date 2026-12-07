@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'; 
 import ListaSentencji from './ListaSentencji.jsx'; 
 import Formularz from './Formularz.jsx';
- 
+import SentencjaChwili from './SentencjaChwili.jsx'; 
+
 function App() { 
 const [lista, setLista] = useState([]);
 const [status, setStatus] = useState('wczytywanie');
@@ -30,7 +31,8 @@ setLista(lista.filter((s) => s.id !== id));
 } 
 return ( 
 <main> 
-<h1>Sentencje</h1> 
+<h1>Sentencje</h1>
+<SentencjaChwili lista={lista} /> 
 <Formularz onDodaj={dodaj} /> 
 {status === 'wczytywanie' && <p>Wczytywanie…</p>} 
 {status === 'blad' && <p className="blad">Nie udało się wczytać sentencji.</p>} 
